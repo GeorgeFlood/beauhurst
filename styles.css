@@ -19,75 +19,63 @@ html {
 body {
     font-size: 1.6rem;
     font-family: 'Poppins', sans-serif;
-    background-color: #000;
+    background-color: #1a1a1a;
     color: #fff;
     min-height: 100vh;
     width: 100%;
+    box-sizing: border-box;
     overflow-x: hidden;
 }
+
 
 
 
 header {
     background: 
         linear-gradient(
-            135deg,
-            rgba(10, 10, 10, 0.8) 0%,
-            rgba(26, 26, 26, 0.8) 50%,
-            rgba(15, 15, 15, 0.8) 100%
+            to right,
+            rgba(10, 10, 10, 0.95) 0%,
+            rgba(10, 10, 10, 0.80) 50%,
+            rgba(10, 10, 10, 0.75) 100%
         ),
         url('https://www.beauhurst.com/wp-content/uploads/2024/07/Tess-3@3x.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    height: 75vh;
+    min-height: calc(100vh - 3rem);
+    width: 100%;
     position: relative;
-    overflow: hidden;
+    border-radius: 0.5rem;
+    display: flex;
+    flex-direction: column;
 }
 
-header::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: 
-        radial-gradient(circle at 15% 45%, rgba(253, 212, 24, 0.06) 0%, transparent 45%),
-        radial-gradient(circle at 85% 75%, rgba(76, 70, 255, 0.04) 0%, transparent 50%);
-    pointer-events: none;
-}
 
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 2rem 4rem;
-    gap: 3.5rem;
-    height: 100px;
-    position: relative;
-    z-index: 10;
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(253, 212, 24, 0.08);
+    padding: 2rem 6rem;
+    gap: 4rem;
+    min-height: 100px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(253, 212, 24, 0.1);
+    border-radius: 0.5rem 0.5rem 0 0;
 }
 
 .nav-logo {
-    width: 200px;
-    height: 150px;
-    object-fit: cover;
+    height: 90px;
+    width: auto;
+    object-fit: contain;
     object-position: center;
     filter: brightness(1);
-    transition: filter 0.4s ease;
+    transition: filter 0.3s ease;
 }
 
-.nav-logo:hover {
-    filter: brightness(1.15);
-}
-
-/* ========================================
-   NAVIGATION LINKS
-   ======================================== */
 
 .nav-links {
     display: flex;
@@ -124,7 +112,6 @@ nav {
 
 .nav-links a:hover {
     color: #fff;
-    letter-spacing: 0.02em;
 }
 
 .nav-links a:hover::after {
@@ -172,89 +159,109 @@ nav {
     overflow: hidden;
 }
 
-.cta-primary::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-    transition: left 0.5s ease;
-}
 
 .cta-primary:hover {
     background: #fff;
-    transform: translateY(-1.5px);
-    box-shadow: 0 5px 15px rgba(253, 212, 24, 0.35);
 }
-
-.cta-primary:hover::before {
-    left: 100%;
-}
-
-
 
 .hero {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: calc(100vh - 190px);
+    flex: 1;
+    width: 100%;
     position: relative;
     z-index: 1;
+    padding: 6rem 0;
+    gap: 6rem;
 }
 
 .hero-content {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    flex-direction: row;
+    justify-content: space-between;
     align-items: center;
-    max-width: 1200px;
-    padding: 0 4rem;
+    width: 100%;
+    max-width: 1400px;
+    padding: 0 6rem;
+    gap: 6rem;
+}
+
+.hero-content-left {
+    text-align: left;
+    flex: 1;
+    max-width: 650px;
+    padding: 2rem;
+    border-radius: 1rem;
+}
+
+.hero-content-right {
+    text-align: right;
+    flex: 0 0 auto;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 2rem;
+    border-radius: 1rem;
+
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 1400px;
+    padding: 0 6rem;
+    overflow: hidden;
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 1rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
 }
 
 
 .hero-content h1 {
-    font-size: 6.8rem;
+    font-size: 5.8rem;
     font-weight: 700;
-    background: linear-gradient(125deg, #fff 0%, #a8a8a8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 1.2rem;
+    color: #fff;
+    margin-bottom: 1.6rem;
     letter-spacing: -0.025em;
     line-height: 1.1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 .hero-content h2 {
-    font-size: 3.4rem;
+    font-size: 2.6rem;
     font-weight: 400;
-    color: rgba(253, 212, 24, 0.75);
-    margin-bottom: 2.8rem;
-    letter-spacing: -0.015em;
-    line-height: 1.3;
+    color: #FDD418;
+    margin-bottom: 0;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
 }
 
 .hero-content p {
-    font-size: 1.65rem;
-    font-weight: 300;
-    color: rgba(255, 255, 255, 0.62);
-    max-width: 620px;
-    text-align: center;
-    line-height: 1.65;
-    margin: 0 auto 3.8rem;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.7;
+    margin: 0 0 3rem 0;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 .hero-content button {
-    padding: 1.7rem 4.5rem;
+    padding: 1.6rem 4rem;
     border: none;
-    border-radius: 0.9rem;
+    border-radius: 0.8rem;
     background: #FDD418;
     color: #000;
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     cursor: pointer;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
@@ -271,9 +278,9 @@ nav {
 
 .hero-content button:hover {
     background: #fff;
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 8px 24px rgba(253, 212, 24, 0.45);
-    padding-right: 5.5rem;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(253, 212, 24, 0.4);
+    padding-right: 5rem;
 }
 
 .hero-content button:hover::after {
@@ -283,4 +290,457 @@ nav {
 
 .hero-content button:active {
     transform: translateY(-1px) scale(1);
+}
+
+
+.features {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 8rem 6rem;
+    background: #fafafa;
+    color: black;
+    border-radius: 0.5rem;
+    margin-top: -0.5rem;
+}
+
+.features-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1400px;
+    padding: 0 6rem;
+    margin-bottom: 6rem;
+    text-align: center;
+}
+
+.features-title {
+    font-size: 4.2rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 1.6rem;
+    letter-spacing: -0.02em;
+}
+
+.features-description {
+    font-size: 1.7rem;
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.6);
+    max-width: 750px;
+    line-height: 1.7;
+}
+
+.features-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3rem;
+    width: 100%;
+    max-width: 1400px;
+    padding: 0 6rem;
+}
+
+.features-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: #fff;
+    padding: 3rem 2.8rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+.features-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    border-color: rgba(212, 168, 0, 0.4);
+}
+
+.card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 1.2rem;
+    width: 100%;
+}
+
+.features-card-title {
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 0;
+    line-height: 1.2;
+}
+
+.features-card-title span {
+    color: #D4A800;
+    font-weight: 700;
+}
+
+.features-card-description {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.6);
+    line-height: 1.65;
+    margin-bottom: 2.4rem;
+}
+
+.features-card-checklist {
+    margin-bottom: 3rem;
+    width: 100%;
+}
+
+.features-card-checklist ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.features-card-checklist li {
+    position: relative;
+    padding-left: 3.2rem;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    color: rgba(0, 0, 0, 0.7);
+    font-weight: 400;
+}
+
+.features-card-checklist li:last-child {
+    margin-bottom: 0;
+}
+
+.features-card-checklist li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    background: #FDD418;
+    border-radius: 50%;
+    color: #000;
+    font-weight: 700;
+    font-size: 1.3rem;
+    line-height: 2.2rem;
+    text-align: center;
+}
+
+.features-card button {
+    width: 100%;
+    margin-top: auto;
+    padding: 1.4rem 2rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 0.6rem;
+}
+
+.features-card button::after {
+    content: none;
+}
+
+.features-card button:hover {
+    padding-right: 2rem;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(253, 212, 24, 0.35);
+}
+
+@media screen and (max-width: 1024px) {
+    body {
+        padding: 1rem;
+    }
+
+    nav {
+        padding: 1.5rem 4rem;
+        gap: 2rem;
+    }
+
+    .nav-links {
+        gap: 2rem;
+    }
+
+    .nav-links a {
+        font-size: 1.4rem;
+    }
+
+    .hero-content {
+        padding: 0 4rem;
+        gap: 4rem;
+    }
+
+    .hero-content h1 {
+        font-size: 4.8rem;
+    }
+
+    .hero-content h2 {
+        font-size: 2.2rem;
+    }
+
+    .hero-content p {
+        font-size: 1.5rem;
+    }
+
+    .hero-image {
+        padding: 0 4rem;
+    }
+
+    .features {
+        padding: 6rem 4rem;
+    }
+
+    .features-content {
+        padding: 0 4rem;
+        margin-bottom: 4rem;
+    }
+
+    .features-title {
+        font-size: 3.6rem;
+    }
+
+    .features-description {
+        font-size: 1.6rem;
+    }
+
+    .features-cards {
+        padding: 0 4rem;
+        gap: 2rem;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    body {
+        padding: 0.8rem;
+    }
+
+    nav {
+        padding: 1.5rem 2rem;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .nav-logo {
+        height: 50px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-cta {
+        gap: 0.8rem;
+    }
+
+    .nav-cta a {
+        font-size: 1.2rem;
+        padding: 0.8rem 1.5rem;
+    }
+
+    .hero {
+        padding: 4rem 0;
+        gap: 4rem;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        padding: 0 2rem;
+        gap: 3rem;
+    }
+
+    .hero-content-left,
+    .hero-content-right {
+        max-width: 100%;
+        text-align: center;
+        align-items: center;
+        padding: 1.5rem;
+    }
+
+    .hero-content h1 {
+        font-size: 3.6rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .hero-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .hero-content p {
+        font-size: 1.4rem;
+        margin-bottom: 2rem;
+    }
+
+    .hero-content button {
+        padding: 1.4rem 3rem;
+        font-size: 1.3rem;
+    }
+
+    .hero-content button:hover {
+        padding-right: 4rem;
+    }
+
+    .hero-image {
+        padding: 0 2rem;
+    }
+
+    .features {
+        padding: 5rem 2rem;
+    }
+
+    .features-content {
+        padding: 0 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .features-title {
+        font-size: 2.8rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .features-description {
+        font-size: 1.5rem;
+    }
+
+    .features-cards {
+        padding: 0;
+        gap: 1.5rem;
+        grid-template-columns: 1fr;
+    }
+
+    .features-card {
+        padding: 2.5rem 2rem;
+    }
+
+    .features-card-title {
+        font-size: 2rem;
+    }
+
+    .features-card-description {
+        font-size: 1.4rem;
+        margin-bottom: 2rem;
+    }
+}
+
+
+@media screen and (max-width: 480px) {
+    body {
+        padding: 0.6rem;
+    }
+
+    nav {
+        padding: 1rem 1.5rem;
+        gap: 1rem;
+    }
+
+    .nav-logo {
+        height: 40px;
+    }
+
+    .nav-cta {
+        gap: 0.6rem;
+    }
+
+    .nav-cta a {
+        font-size: 1.1rem;
+        padding: 0.7rem 1.2rem;
+    }
+
+    .hero {
+        padding: 3rem 0;
+        gap: 3rem;
+    }
+
+    .hero-content {
+        padding: 0 1.5rem;
+        gap: 2rem;
+    }
+
+    .hero-content-left,
+    .hero-content-right {
+        padding: 1rem;
+    }
+
+    .hero-content h1 {
+        font-size: 2.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-content h2 {
+        font-size: 1.6rem;
+    }
+
+    .hero-content p {
+        font-size: 1.3rem;
+        line-height: 1.6;
+    }
+
+    .hero-content button {
+        padding: 1.2rem 2.5rem;
+        font-size: 1.2rem;
+        width: 100%;
+    }
+
+    .hero-content button:hover {
+        padding-right: 2.5rem;
+    }
+
+    .hero-image {
+        padding: 0 1.5rem;
+    }
+
+    .features {
+        padding: 4rem 1.5rem;
+    }
+
+    .features-content {
+        padding: 0;
+        margin-bottom: 2.5rem;
+    }
+
+    .features-title {
+        font-size: 2.4rem;
+        margin-bottom: 1rem;
+    }
+
+    .features-description {
+        font-size: 1.4rem;
+    }
+
+    .features-cards {
+        padding: 0;
+        gap: 1.2rem;
+    }
+
+    .features-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .features-card-title {
+        font-size: 1.8rem;
+    }
+
+    .features-card-description {
+        font-size: 1.3rem;
+    }
+
+    .features-card-checklist li {
+        font-size: 1.3rem;
+        padding-left: 2.8rem;
+    }
+
+    .features-card-checklist li::before {
+        width: 2rem;
+        height: 2rem;
+        font-size: 1.2rem;
+        line-height: 2rem;
+    }
+
+    .features-card button {
+        font-size: 1.2rem;
+        padding: 1.2rem 1.5rem;
+    }
 }
